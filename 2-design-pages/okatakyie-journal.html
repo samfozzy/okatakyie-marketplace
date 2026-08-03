@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Journal — Ɔkatakyie</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#060D1F;--nebula:#0E1B3A;--ivory:#F7F3E9;--muted:#B7AECB;--gold:#D2A442;--gold2:#F9E9A2;--green:#00C853;--disp:Unbounded,sans-serif;--num:'Space Grotesk',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Manrope,sans-serif;background:var(--void);color:var(--ivory);line-height:1.6}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(107,155,232,.14),transparent 60%),radial-gradient(700px 420px at -10% 40%,rgba(41,121,255,.10),transparent 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+header.top{display:flex;align-items:center;gap:14px;padding:20px 22px;border-bottom:1px solid rgba(210,164,66,.25)}
+.brand-name{font-family:Cinzel,serif;font-weight:700;letter-spacing:.14em;background:linear-gradient(180deg,#FDF9CB,#E8BC55 42%,#D2A442 62%,#A47621 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px}
+.hero{text-align:center;padding:52px 20px 20px}
+.hero .eyebrow{font-family:var(--num);letter-spacing:.28em;text-transform:uppercase;font-size:11.5px;color:var(--gold)}
+.hero h1{font-family:var(--disp);font-size:clamp(30px,5vw,52px);margin:12px 0 6px;background:linear-gradient(100deg,#F9E9A2,#D2A442 55%,#FDF9CB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto}
+.story{background:var(--nebula);border:1px solid rgba(210,164,66,.3);border-radius:18px;padding:24px 26px;margin:26px 0;color:var(--muted)}
+.story b{color:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;padding-bottom:40px}
+.pc{background:var(--nebula);border:1px solid rgba(210,164,66,.28);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.4);border-color:rgba(210,164,66,.6)}
+.pc-slot{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,#0a1428,#0a1428 12px,#0c1730 12px,#0c1730 24px);color:var(--muted);font-size:13px;font-weight:600;border-bottom:1px solid rgba(210,164,66,.2)}
+.pc-slot span{font-family:var(--num);font-size:10.5px;opacity:.7}
+.pc-body{padding:16px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.pc-tag{font-family:var(--num);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pc h3{font-size:16px;font-family:var(--disp);font-weight:600}
+.pc p{font-size:13px;color:var(--muted);flex:1}
+.pc-ship{font-family:var(--num);font-size:10.5px;color:var(--muted);border-top:1px dashed rgba(179,155,232,.25);padding-top:8px}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.pc-price{font-family:var(--num);font-weight:500;font-size:18px;color:var(--gold2)}
+.pc-btn{background:linear-gradient(160deg,#FDF9CB,#D2A442 60%,#A47621);color:#241a00;border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:12.5px;cursor:pointer}
+.note{text-align:center;color:var(--muted);font-size:12.5px;padding:18px;border:1px dashed rgba(210,164,66,.4);border-radius:14px;margin:0 0 40px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-top:1px solid rgba(210,164,66,.2)}
+
+.jc{background:var(--nebula);border:1px solid rgba(210,164,66,.28);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.jc:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.45);border-color:rgba(210,164,66,.6)}
+.jc-art{aspect-ratio:16/9;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#0a1428,#12244a);border-bottom:1px solid rgba(210,164,66,.2)}
+.jc-b{padding:16px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.jc-tag{font-family:var(--num);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.jc h3{font-size:17px;font-family:var(--disp);font-weight:600;line-height:1.3}
+.jc p{font-size:13px;color:var(--muted);flex:1}
+.jc-f{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed rgba(179,155,232,.25);padding-top:10px}
+.jc-by{font-family:var(--num);font-size:10px;color:var(--muted)}
+</style></head><body>
+<header class="top"><span class="brand-name">Ɔ ƆKATAKYIE</span><span style="color:var(--muted);font-size:12px">· Founding Vendor Shop</span></header>
+<div class="hero">
+  <div class="eyebrow">Stories · Craft · Culture</div>
+  <h1>The Journal</h1>
+  <p>Writing from the house of Ɔkatakyie — the makers, the meanings behind the symbols, and what is moving in Ghanaian craft. Written by Ɔhemaa, edited by human hands.</p>
+</div>
+<div class="wrap">
+  <div class="story">📜 <b>About this journal.</b> Every article is written by Ɔhemaa, grounded in real makers and real pieces from our shops — then read, corrected and approved by a person before it goes live. Images come from our own photography only. Where we reference reporting from elsewhere, we write our own commentary and link you to the original; we never reprint another publication's words or pictures.</div>
+  <div class="grid">
+      <article class="jc">
+        <div class="jc-art">🧵</div>
+        <div class="jc-b">
+          <div class="jc-tag">Craft Education · 8 min read</div>
+          <h3>How Kente Is Really Made — Strip by Strip</h3><p>The narrow-strip loom, the counting of threads, and why a full cloth can take a weaver three weeks. A plain explanation of the most misunderstood textile in the world.</p>
+          <div class="jc-f"><span class="jc-by">✍ Ɔhemaa · human-edited</span><button class="pc-btn">Read</button></div>
+        </div>
+      </article>
+      <article class="jc">
+        <div class="jc-art">✨</div>
+        <div class="jc-b">
+          <div class="jc-tag">Culture · 6 min read</div>
+          <h3>Gye Nyame, and the Proverbs You Wear</h3><p>Every Adinkra symbol carries a sentence. We walk through the ten most common — what they say, when they are worn, and why they are not decoration.</p>
+          <div class="jc-f"><span class="jc-by">✍ Ɔhemaa · human-edited</span><button class="pc-btn">Read</button></div>
+        </div>
+      </article>
+      <article class="jc">
+        <div class="jc-art">🔒</div>
+        <div class="jc-b">
+          <div class="jc-tag">Trust · 5 min read</div>
+          <h3>Why We Hold Your Money Until You Say So</h3><p>Escrow explained without jargon: what happens to your cedis between 'Pay' and 'Confirm', and the 72 hours that protect both sides.</p>
+          <div class="jc-f"><span class="jc-by">✍ Ɔhemaa · human-edited</span><button class="pc-btn">Read</button></div>
+        </div>
+      </article>
+      <article class="jc">
+        <div class="jc-art">📿</div>
+        <div class="jc-b">
+          <div class="jc-tag">Craft Education · 7 min read</div>
+          <h3>The Krobo Bead: Bottles to Jewels</h3><p>Ground glass, clay moulds, cassava-leaf dye and a wood-fired kiln. How Ghana turns waste into the beads the world collects.</p>
+          <div class="jc-f"><span class="jc-by">✍ Ɔhemaa · human-edited</span><button class="pc-btn">Read</button></div>
+        </div>
+      </article>
+      <article class="jc">
+        <div class="jc-art">🏘</div>
+        <div class="jc-b">
+          <div class="jc-tag">Maker Stories · 9 min read</div>
+          <h3>Meet the Weavers of Bonwire</h3><p>Three generations at one loom. A visit to the village where Adweneasa is still woven by hand, and what the master weavers want buyers to understand.</p>
+          <div class="jc-f"><span class="jc-by">✍ Ɔhemaa · human-edited</span><button class="pc-btn">Read</button></div>
+        </div>
+      </article>
+      <article class="jc">
+        <div class="jc-art">👘</div>
+        <div class="jc-b">
+          <div class="jc-tag">Heritage · 6 min read</div>
+          <h3>Fugu: The Dancer's Smock</h3><p>Why the northern smock flares when you move, who is entitled to wear which pattern, and how a chief's fugu differs from yours.</p>
+          <div class="jc-f"><span class="jc-by">✍ Ɔhemaa · human-edited</span><button class="pc-btn">Read</button></div>
+        </div>
+      </article></div>
+  <div class="note">📅 <b>Daily cadence.</b> Ɔhemaa drafts a fresh article every morning at 05:45, following a rotating seven-topic plan so no two days read alike — a craft explained Monday, a maker profile Tuesday, an Adinkra symbol Wednesday, a buying guide Thursday, the piece of the week Friday, culture Saturday, and how the house works Sunday. Each carries a hero image drawn from our own product and maker photography. A person reads and approves every one before it publishes.</div>
+</div>
+<footer>Ɔkatakyie · Shop with Prestige · Founding-vendor rate applied (free registration · 90% payout)<br>Delivery: bracelets ship small by moto or courier; lightweight and easy to post internationally.</footer>
+</body></html>

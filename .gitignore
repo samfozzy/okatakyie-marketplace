@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+/4-backend/vendor/
+/4-backend/node_modules/
+/4-backend/storage/framework/cache/*
+/4-backend/storage/framework/sessions/*
+/4-backend/storage/logs/*
+/4-backend/storage/app/private/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

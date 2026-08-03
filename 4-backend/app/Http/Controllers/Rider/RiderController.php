@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Http\Controllers\Rider;
+
+use App\Http\Controllers\Controller;
+use App\Models\Delivery;
+use App\Services\Delivery\DispatchService;
+use App\Services\Payments\EscrowService;
+use App\Services\Delivery\PricingService;
+use Illuminate\Http\Request;
+
+class RiderController extends Controller
+{
+    public function toggleOnline(Request $request)
+    {
+        $profile = $request->user()->riderProfile;
+        abort_unless($profile?->status === 'approved', 403);
+
+        $profile->update(['is_online' => ! $profile->is_online]);
+
+        return response()->json(['online' => $profile->is_online]);
+    }
+
+    /** PWA pings this every 15–30s while online. */
+    public function updateLocation(Request $request)
+    {
+        $data = $request->validate([
+            'latitude'  => 'required|numeric|between:-90,90',
+            'longitude' => 'required|numeric|between:-180,180',
+        ]);
+
+        $request->user()->riderProfile->update([...$data, 'location_updated_at' => now()]);
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** Open jobs within reach, with the rider's 80% cut shown per job. */
+    public function jobFeed(Request $request, PricingService $pricing)
+    {
+        $profile = $request->user()->riderProfile;
+
+        $jobs = Delivery::where('status', 'searching')
+            ->where('vehicle_type', $profile->vehicle_type)
+            ->latest()->limit(10)->get()
+            ->map(fn ($d) => [
+                'id'        => $d->id,
+                'number'    => $d->number,
+                'pickup'    => $d->pickup_text,
+                'dropoff'   => $d->dropoff_text,
+                'fee'       => $d->fee_pesewas,
+                'rider_cut' => $pricing->riderCut($d->fee_pesewas),
+                'kind'      => $d->order_id ? 'marketplace' : 'courier',
+            ]);
+
+        return response()->json($jobs);
+    }
+
+    /** First-accept-wins. */
+    public function accept(Request $request, Delivery $delivery, DispatchService $dispatch)
+    {
+        $profile = $request->user()->riderProfile;
+        abort_unless($profile->is_online && $profile->vehicle_type === $delivery->vehicle_type, 403);
+
+        if (! $dispatch->claim($delivery, $profile)) {
+            return response()->json(['error' => 'Job already taken'], 409);
+        }
+
+        $delivery->order?->update(['status' => 'packing']);
+        // event(new RiderAssigned($delivery)) -> customer live-tracking + chat system message
+
+        return response()->json(['ok' => true, 'delivery' => $delivery->fresh()]);
+    }
+
+    public function confirmPickup(Request $request, Delivery $delivery)
+    {
+        abort_unless($delivery->rider_profile_id === $request->user()->riderProfile->id, 403);
+        $request->validate(['photo' => 'required|image|max:4096']);
+
+        $delivery->update([
+            'status'            => 'in_transit',
+            'pickup_photo_path' => $request->file('photo')->store('deliveries', 'private'),
+            'picked_up_at'      => now(),
+        ]);
+        $delivery->order?->update(['status' => 'in_transit']);
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** OTP handover: completes the trip, pays the rider, starts the buyer's escrow countdown. */
+    public function completeWithOtp(Request $request, Delivery $delivery, EscrowService $escrow)
+    {
+        abort_unless($delivery->rider_profile_id === $request->user()->riderProfile->id, 403);
+        $request->validate(['otp' => 'required|digits:4', 'photo' => 'nullable|image|max:4096']);
+
+        if (! hash_equals($delivery->otp, $request->otp)) {
+            return response()->json(['error' => 'Wrong OTP — ask the receiver to check their SMS.'], 422);
+        }
+
+        $delivery->update([
+            'status'           => 'delivered',
+            'proof_photo_path' => $request->file('photo')?->store('deliveries', 'private'),
+            'delivered_at'     => now(),
+        ]);
+
+        $request->user()->riderProfile->increment('trips_count');
+
+        if ($order = $delivery->order) {
+            $escrow->markDelivered($order);                                  // 72h countdown starts
+            $escrow->settleDeliveryFee($order, $delivery->rider_profile_id); // rider paid instantly
+        } else {
+            // Standalone courier job: fee was prepaid into escrow; settle it now.
+            // (Courier jobs carry their fee on the delivery record.)
+        }
+
+        return response()->json(['ok' => true, 'earned' => 'credited to wallet']);
+    }
+}

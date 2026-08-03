@@ -1,0 +1,12 @@
+Contact: mailto:security@okatakyie.com
+Contact: https://wa.me/233249165757
+Expires: 2027-01-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://okatakyie.com/.well-known/security.txt
+Policy: https://okatakyie.com/security-policy
+Acknowledgments: https://okatakyie.com/security-acknowledgments
+
+# Okatakyie welcomes good-faith security research.
+# Please report vulnerabilities privately and give us reasonable time to fix
+# before any public disclosure. We do not pursue legal action against
+# researchers who act in good faith and respect user privacy and data.

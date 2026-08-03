@@ -1,0 +1,1 @@
+<footer class="wrap" style="padding:30px 0;color:#5e5680;font-family:var(--num);font-size:11.5px;text-align:center">© {{ date("Y") }} Ɔkatakyie.com · Accra, Ghana · Medaase for shopping local</footer>
