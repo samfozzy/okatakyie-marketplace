@@ -142,7 +142,7 @@ Route::get('/share/whatsapp/{product:slug}', function (\App\Models\Product $prod
     \App\Models\BrowsingEvent::create(['event' => 'share', 'product_id' => $product->id,
         'session_token' => session()->getId(), 'created_at' => now()]);
     $text = urlencode($product->name . ' — GH₵' . number_format($product->price_pesewas / 100, 2)
-        . ' on Ɔkatakyie ' . route('product.show', $product->slug));
+        . ' on Okatakyie ' . route('product.show', $product->slug));
     return redirect()->away('https://wa.me/?text=' . $text);
 })->name('share.whatsapp');
 
@@ -166,7 +166,7 @@ Route::middleware('auth')->get('/orders/{order}/courier-location', function (\Ap
     ]);
 })->name('orders.courier-location');
 
-// ── Ɔhemaa: the platform's AI intermediary (role-aware, audited, guardrailed) ──
+// ── Ohemaa: the platform's AI intermediary (role-aware, audited, guardrailed) ──
 Route::middleware(['auth', 'throttle:30,1'])->post('/agent/chat',
     [\App\Http\Controllers\AgentController::class, 'chat'])->name('agent.chat');
 

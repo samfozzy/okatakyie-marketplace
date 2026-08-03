@@ -1,11 +1,11 @@
-# ƆKATAKYIE — FOUNDING VENDOR RECRUITMENT KIT
+# OKATAKYIE — FOUNDING VENDOR RECRUITMENT KIT
 ### How to get your first 50 weavers, beaders and makers to say yes
 *The platform doesn't succeed on code. It succeeds on the first fifty vendors. This kit is how you win them — face to face, WhatsApp by WhatsApp.*
 
 ---
 
 ## THE CORE OFFER (memorize this)
-> **"Join Ɔkatakyie free as a founding vendor. No GH₵300 fee. Keep 90% of every sale during launch. We photograph your work, we protect every payment with escrow, and we put your craft in front of buyers in London, New York and beyond."**
+> **"Join Okatakyie free as a founding vendor. No GH₵300 fee. Keep 90% of every sale during launch. We photograph your work, we protect every payment with escrow, and we put your craft in front of buyers in London, New York and beyond."**
 
 Three things a maker cares about, answered:
 1. **"What does it cost me?"** → Nothing. Free registration (first 50), 90% of each sale (vs the standard 80%), free product photography.
@@ -27,7 +27,7 @@ Start with makers whose work photographs beautifully and who already take pride 
 ---
 
 ## THE WHATSAPP OPENER (first contact)
-> Akwaaba 🙏 My name is ______ from Ɔkatakyie, a new Ghanaian marketplace built to sell our finest craft to buyers here and abroad — with every payment protected so you always get paid.
+> Akwaaba 🙏 My name is ______ from Okatakyie, a new Ghanaian marketplace built to sell our finest craft to buyers here and abroad — with every payment protected so you always get paid.
 >
 > We're inviting 50 founding makers to join **free** (no registration fee) and keep **90%** of every sale. We'll even photograph your work for you.
 >

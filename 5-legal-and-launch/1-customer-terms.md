@@ -1,8 +1,8 @@
-# Ɔkatakyie.com — Customer Terms & Conditions (DRAFT)
+# Okatakyie.com — Customer Terms & Conditions (DRAFT)
 *Version 1.0 — for review by a Ghanaian lawyer before publication.*
 
 ## 1. Who we are
-Ɔkatakyie.com ("the Platform", "we") is an online marketplace operated by [REGISTERED BUSINESS NAME], [ADDRESS], Accra, Ghana, connecting buyers with independent Ghanaian vendors and delivery riders. We are not the seller of listed products; each sale is a contract between you and the vendor, protected by our escrow system.
+Okatakyie.com ("the Platform", "we") is an online marketplace operated by [REGISTERED BUSINESS NAME], [ADDRESS], Accra, Ghana, connecting buyers with independent Ghanaian vendors and delivery riders. We are not the seller of listed products; each sale is a contract between you and the vendor, protected by our escrow system.
 
 ## 2. Accounts
 You must be 18+ (or supervised by a guardian) and provide accurate details. You are responsible for your login credentials; enable two-factor authentication for extra security. We may suspend accounts involved in fraud, abuse, or repeated policy violations.

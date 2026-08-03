@@ -66,7 +66,7 @@ class PayoutService
             $result = $this->hubtel->sendMoney(
                 destination:    str_replace('momo:', '', $payout->destination),
                 amountPesewas:  $payout->amount_pesewas,
-                narration:      'Ɔkatakyie payout',
+                narration:      'Okatakyie payout',
                 reference:      'PO-' . $payout->id,
             );
 

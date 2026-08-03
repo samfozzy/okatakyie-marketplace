@@ -1,5 +1,5 @@
 # FOUNDING VENDOR SHOP 6 — READY TO LIST
-## Ɔkatakyie · Fashion & Heritage → Smocks (Fugu / Batakari)
+## Okatakyie · Fashion & Heritage → Smocks (Fugu / Batakari)
 
 ---
 

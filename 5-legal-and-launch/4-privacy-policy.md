@@ -1,4 +1,4 @@
-# Ɔkatakyie.com — Privacy Policy (DRAFT)
+# Okatakyie.com — Privacy Policy (DRAFT)
 *Prepared for compliance with Ghana's Data Protection Act, 2012 (Act 843). For lawyer review; the Platform will register with the Data Protection Commission before launch.*
 
 ## 1. What we collect

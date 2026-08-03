@@ -1,5 +1,5 @@
 # FOUNDING VENDOR SHOP 5 — READY TO LIST
-## Ɔkatakyie · Furniture & Heritage → Ashanti Stools
+## Okatakyie · Furniture & Heritage → Ashanti Stools
 
 ---
 

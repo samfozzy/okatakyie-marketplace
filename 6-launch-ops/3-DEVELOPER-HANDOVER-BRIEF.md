@@ -1,11 +1,11 @@
-# ƆKATAKYIE — DEVELOPER HANDOVER BRIEF
+# OKATAKYIE — DEVELOPER HANDOVER BRIEF
 ### For StackVerdict (+233 249 165757)
-*Everything needed to deploy and maintain Ɔkatakyie.com without re-reading the design history. Read this top to bottom once, then keep it beside the deployment guide.*
+*Everything needed to deploy and maintain Okatakyie.com without re-reading the design history. Read this top to bottom once, then keep it beside the deployment guide.*
 
 ---
 
 ## 1. WHAT THIS IS
-Ɔkatakyie is an escrow-protected, multi-vendor Ghanaian luxury marketplace with an integrated delivery network (own riders + international couriers) and an AI agent (Ohemaa). Buyers pay into escrow; vendors are paid only after the buyer confirms receipt or 72 hours pass. The whole business model depends on that trust loop working flawlessly.
+Okatakyie is an escrow-protected, multi-vendor Ghanaian luxury marketplace with an integrated delivery network (own riders + international couriers) and an AI agent (Ohemaa). Buyers pay into escrow; vendors are paid only after the buyer confirms receipt or 72 hours pass. The whole business model depends on that trust loop working flawlessly.
 
 ## 2. STACK
 - **Backend:** Laravel 11, PHP 8.2+, MySQL. Located in `4-backend/`.
@@ -63,7 +63,7 @@ Currency converter (display-only, GHS settlement, daily FX) · 5-language transl
 
 ## 11. KNOWN TODOs / WATCH-ITS
 - International courier rates are conservative ESTIMATES — true against live DHL/FedEx before enabling international checkout.
-- The logo tagline art reads "OKATAKYIE" (standard O) — a regenerated image with the Ɔ is pending; drop-in when supplied.
+- The logo tagline art reads "OKATAKYIE" (standard O). This is final, not a placeholder: research showed foreign customers don't recognize the Ɔ character, so all brand marks and body text use standard O throughout - do not reintroduce the Ɔ anywhere in Okatakyie or Ohemaa branding.
 - `[REGISTERED BUSINESS NAME]` placeholders in legal docs need the real entity.
 - Move to Redis for cache/queue at scale (currently DB/file is fine for launch).
 

@@ -1,4 +1,4 @@
-# Ɔkatakyie.com — Delivery & Returns Policy (DRAFT)
+# Okatakyie.com — Delivery & Returns Policy (DRAFT)
 
 ## Delivery within Ghana
 - **Same city:** typically within hours of vendor handover; live rider tracking on your order page.

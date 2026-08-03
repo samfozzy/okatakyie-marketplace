@@ -1,5 +1,5 @@
 # FOUNDING VENDOR SHOP 3 — READY TO LIST
-## Ɔkatakyie · Music & Instruments → Drums
+## Okatakyie · Music & Instruments → Drums
 
 ---
 

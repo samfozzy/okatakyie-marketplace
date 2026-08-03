@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 
 /**
  * Inbound discovery — so when a Ghanaian (or diaspora buyer) Googles "buy authentic
- * kente online" or "Ghanaian craft gifts", Ɔkatakyie is what they find. Free, and it
+ * kente online" or "Ghanaian craft gifts", Okatakyie is what they find. Free, and it
  * compounds: every page and article keeps working for years after it's published.
  *
  * This generates the on-page SEO scaffolding every product and article needs —
@@ -21,11 +21,11 @@ class SeoContentEngine
     /** Product SEO: title tag, meta description, and Schema.org Product JSON-LD. */
     public function forProduct(Product $p): array
     {
-        $shop = $p->vendorProfile?->shop_name ?? 'Ɔkatakyie';
+        $shop = $p->vendorProfile?->shop_name ?? 'Okatakyie';
         $price = number_format($p->price_pesewas / 100, 2);
 
         return [
-            'title'       => Str::limit("{$p->name} — {$shop} | Ɔkatakyie", 60, ''),
+            'title'       => Str::limit("{$p->name} — {$shop} | Okatakyie", 60, ''),
             'description' => Str::limit("Buy {$p->name} from {$shop}, handmade in Ghana. "
                             ."Escrow-protected payment, nationwide & international delivery. GH₵{$price}.", 155, ''),
             'jsonld' => [
@@ -45,13 +45,13 @@ class SeoContentEngine
     public function forArticle(BlogPost $a): array
     {
         return [
-            'title'       => Str::limit($a->title.' | Ɔkatakyie Journal', 60, ''),
+            'title'       => Str::limit($a->title.' | Okatakyie Journal', 60, ''),
             'description' => Str::limit($a->excerpt ?: strip_tags($a->body_md), 155, ''),
             'jsonld' => [
                 '@context' => 'https://schema.org', '@type' => 'Article',
                 'headline' => $a->title, 'image' => $a->hero_image,
                 'datePublished' => $a->published_at?->toIso8601String(),
-                'author' => ['@type' => 'Organization', 'name' => 'Ɔkatakyie'],
+                'author' => ['@type' => 'Organization', 'name' => 'Okatakyie'],
             ],
         ];
     }

@@ -31,9 +31,9 @@ class OhemaaSentinel extends Command
         if ($disputes > 5) $alerts[] = "TRUST: {$disputes} disputes opened in 24h — review before pattern hardens.";
 
         if ($alerts) {
-            Mail::raw("ƆHEMAA SENTINEL — anomalies detected:\n\n- " . implode("\n- ", $alerts),
+            Mail::raw("OHEMAA SENTINEL — anomalies detected:\n\n- " . implode("\n- ", $alerts),
                 fn ($m) => $m->to(config('mail.admin_address', 'admin@okatakyie.com'))
-                    ->subject('⚠ Ɔhemaa Sentinel: ' . count($alerts) . ' anomaly(ies)'));
+                    ->subject('⚠ Ohemaa Sentinel: ' . count($alerts) . ' anomaly(ies)'));
         }
 
         $this->info(count($alerts) . ' alert(s).');

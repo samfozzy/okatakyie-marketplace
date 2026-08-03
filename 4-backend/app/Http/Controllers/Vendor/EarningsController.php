@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class EarningsController extends Controller
 {
-    /** Where Ɔkatakyie sends the vendor's money after every escrow release. */
+    /** Where Okatakyie sends the vendor's money after every escrow release. */
     public function updatePayoutMethod(\Illuminate\Http\Request $request)
     {
         $data = $request->validate([

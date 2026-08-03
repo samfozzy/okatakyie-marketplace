@@ -1,6 +1,6 @@
-# ƆKATAKYIE — OPERATIONS MANUAL
+# OKATAKYIE — OPERATIONS MANUAL
 ### The playbook for the team running the platform day-to-day
-*Phase 2: this is how Ɔkatakyie runs once the founder hands over. Every role, every routine, every "what do I do when…". Keep it current — when a process changes, change it here.*
+*Phase 2: this is how Okatakyie runs once the founder hands over. Every role, every routine, every "what do I do when…". Keep it current — when a process changes, change it here.*
 
 ---
 
@@ -27,7 +27,7 @@ Assign a real name to each. No role should be "everyone", because "everyone" mea
 
 ## 3. THE DAILY RHYTHM
 **Morning (first 30 min):**
-- Read Ɔhemaa's Sentinel email (sent hourly overnight). Action anything flagged.
+- Read Ohemaa's Sentinel email (sent hourly overnight). Action anything flagged.
 - Check the admin dashboard: new orders, open disputes, failed payouts, unclaimed deliveries.
 - Clear the support@ inbox and both WhatsApp lines from overnight.
 
@@ -78,7 +78,7 @@ PAID → HELD (in escrow) → DELIVERED (OTP handover) → [72h window] → RELE
 ## 6. THE DISPUTE DESK (the trust-critical process)
 Disputes are where a marketplace lives or dies. Handle them fast, fairly, and on evidence.
 1. **Money is already frozen** the moment a dispute opens — good. No rush born of panic.
-2. **Ɔhemaa drafts a recommendation** — facts, evidence weighed, suggested ruling, confidence. **She does not decide.** A human rules.
+2. **Ohemaa drafts a recommendation** — facts, evidence weighed, suggested ruling, confidence. **She does not decide.** A human rules.
 3. **Finance/Ops Lead reviews** the evidence bundle: vendor's pickup photo, proof-of-delivery photo, buyer's photos, both parties' history.
 4. **Decide** within **48 hours**: release to vendor, refund to buyer, or partial split. Record the reason.
 5. **Communicate** the decision warmly to both sides. Explain it. People accept fair decisions they understand.
@@ -108,8 +108,8 @@ Disputes are where a marketplace lives or dies. Handle them fast, fairly, and on
 
 ---
 
-## 9. ƆHEMAA — YOUR AI TEAMMATE
-Ɔhemaa handles the first line: order questions, vendor listing help, dispute drafts, ops alerts. Treat her as a fast junior who never sleeps but never has final authority. She escalates emotional or complex cases to support@. Read her Sentinel alerts every morning. She makes the small team feel like a big one — but a human always owns the decision.
+## 9. OHEMAA — YOUR AI TEAMMATE
+Ohemaa handles the first line: order questions, vendor listing help, dispute drafts, ops alerts. Treat her as a fast junior who never sleeps but never has final authority. She escalates emotional or complex cases to support@. Read her Sentinel alerts every morning. She makes the small team feel like a big one — but a human always owns the decision.
 
 ---
 

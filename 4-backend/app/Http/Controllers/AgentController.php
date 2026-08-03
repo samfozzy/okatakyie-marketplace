@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class AgentController extends Controller
 {
-    /** One endpoint, four personas — Ɔhemaa adapts to the authenticated role. */
+    /** One endpoint, four personas — Ohemaa adapts to the authenticated role. */
     public function chat(Request $request, OhemaaAgent $ohemaa)
     {
         $data = $request->validate([

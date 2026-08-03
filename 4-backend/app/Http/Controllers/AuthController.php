@@ -43,7 +43,7 @@ class AuthController extends Controller
             'rider'  => redirect()->route('rider.onboarding.start')
                 ->with('status', 'Account created! Add your vehicle and documents to start earning.'),
             default  => redirect()->route('home')
-                ->with('status', 'Akwaaba to Ɔkatakyie! Your account is ready.'),
+                ->with('status', 'Akwaaba to Okatakyie! Your account is ready.'),
         };
     }
 

@@ -1,6 +1,6 @@
 # Intelligence Layer — three models that ship cold and learn live
 
-These augment Ɔhemaa. Each runs from day one on transparent rules and upgrades
+These augment Ohemaa. Each runs from day one on transparent rules and upgrades
 to learned behaviour automatically once real data crosses a threshold. None of
 them pretends: every output is labelled with the basis/confidence it actually has.
 
@@ -16,7 +16,7 @@ them pretends: every output is labelled with the basis/confidence it actually ha
 - **8+ weeks:** moving average + trend slope.
 - Drives reorder alerts (days-of-cover vs. lead time). A human places the order.
 
-## 3. IntentClassifier (routes Ɔhemaa's conversations)
+## 3. IntentClassifier (routes Ohemaa's conversations)
 - Typo-tolerant rule matcher NOW; logs every message to `intent_logs`.
 - Sensitive intents (refund/fraud/payment) ALWAYS route to a human.
 - After a few months of live logs (which staff can relabel), the `intent_logs`
@@ -24,7 +24,7 @@ them pretends: every output is labelled with the basis/confidence it actually ha
   the model trains on real traffic, never on synthetic guesses.
 
 ## Why build now if data comes later?
-So they are tested, wired into Ɔhemaa and the admin dashboard, and START LEARNING
+So they are tested, wired into Ohemaa and the admin dashboard, and START LEARNING
 the instant the first real transactions flow — instead of being a scramble at
 transaction 100. The machinery is proven; only the data is pending.
 
@@ -32,4 +32,4 @@ transaction 100. The machinery is proven; only the data is pending.
 - Product page → RecommendationEngine::forProduct()
 - Homepage "Picked for you" → RecommendationEngine::forUser()
 - Admin dashboard → IntelligenceController (reorder alerts + intent volume + readiness)
-- Ɔhemaa message pipeline → IntentClassifier::classify() before routing
+- Ohemaa message pipeline → IntentClassifier::classify() before routing

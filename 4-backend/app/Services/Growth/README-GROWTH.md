@@ -1,14 +1,14 @@
 # Growth Engine — legitimate, automated reach (no scraping, no spam)
 
-Three systems that grow Ɔkatakyie the way that WORKS instead of the way that gets
+Three systems that grow Okatakyie the way that WORKS instead of the way that gets
 you sued or banned. Everything runs through official APIs with human approval on
 any spend or public action.
 
 ## 1. AdsCampaignAssistant
-Ɔhemaa drafts ad creative + audience targeting for Meta and Google. A human
+Ohemaa drafts ad creative + audience targeting for Meta and Google. A human
 approves the creative AND the budget, then it submits to the OFFICIAL ad APIs —
 created PAUSED for a final human go-live in Ads Manager. This is the real version
-of "put Ɔkatakyie in front of Ghanaians": the platforms place ads to consenting
+of "put Okatakyie in front of Ghanaians": the platforms place ads to consenting
 users by interest and location. No scraping, no unsolicited messages.
 
 ## 2. ReferralEngine

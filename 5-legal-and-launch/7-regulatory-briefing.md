@@ -1,4 +1,4 @@
-# Regulatory Briefing for Counsel — Ɔkatakyie.com
+# Regulatory Briefing for Counsel — Okatakyie.com
 ### Escrow, wallets and the Payment Systems and Services Act, 2019 (Act 987)
 *Correspondence: **legal@okatakyie.com**. Prepared for a fintech-literate Ghanaian lawyer. This memo frames the questions; it is not legal advice. **Launch is blocked until counsel's written opinion is received** (see checklist item C2).*
 

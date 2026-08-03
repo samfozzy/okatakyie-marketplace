@@ -7,7 +7,7 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Http;
 
 /**
- * Legitimate paid reach — the real version of "get Ɔkatakyie in front of Ghanaians".
+ * Legitimate paid reach — the real version of "get Okatakyie in front of Ghanaians".
  *
  * This does NOT scrape, snoop, or message anyone directly. It drafts ad creative
  * and targeting, and — once a HUMAN approves and sets a budget — submits campaigns
@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Http;
  * in front of consenting users by interest and location. That is legal, effective,
  * and the way real brands grow.
  *
- * Ɔhemaa drafts. A human approves creative AND budget. Nothing spends without sign-off.
+ * Ohemaa drafts. A human approves creative AND budget. Nothing spends without sign-off.
  */
 class AdsCampaignAssistant
 {
@@ -31,7 +31,7 @@ class AdsCampaignAssistant
         ] : ['note' => 'Brand-awareness campaign for the marketplace as a whole.'];
 
         $draft = $this->ask(
-            "Draft a paid social ad campaign for Ɔkatakyie, Ghana's escrow-protected luxury craft marketplace.\n".
+            "Draft a paid social ad campaign for Okatakyie, Ghana's escrow-protected luxury craft marketplace.\n".
             "GOAL: {$goal}\n".
             "REAL DATA (use only this): ".json_encode($grounding)."\n\n".
             "Return ONLY JSON:\n".
@@ -92,7 +92,7 @@ class AdsCampaignAssistant
 
         // Created PAUSED — a human does the final go-live in Ads Manager. Belt and braces.
         $r = Http::post("https://graph.facebook.com/v21.0/act_{$act}/campaigns", [
-            'name'      => 'Ɔkatakyie · '.$c->goal,
+            'name'      => 'Okatakyie · '.$c->goal,
             'objective' => 'OUTCOME_SALES',
             'status'    => 'PAUSED',
             'special_ad_categories' => [],

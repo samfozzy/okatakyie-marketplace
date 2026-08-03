@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Ɔkatakyie — Luxury Ghanaian Marketplace')
+@section('title', 'Okatakyie — Luxury Ghanaian Marketplace')
 
 {{-- Reference conversion of the approved homepage prototype: same classes, real data.
      The full design-system CSS ships in public/css/okatakyie.css (extracted from the
@@ -40,7 +40,7 @@
 
 {{-- Featured products: real listings with @price rendering in the visitor's currency --}}
 <section id="featured"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">{{ __('Curated by Ɔkatakyie') }}</div><h2>{{ __('Featured Treasures') }}</h2></div></div>
+  <div class="sec-head"><div><div class="eyebrow">{{ __('Curated by Okatakyie') }}</div><h2>{{ __('Featured Treasures') }}</h2></div></div>
   <div class="rail">
     @forelse ($featured as $product)
       @include('storefront.partials.product-card', ['product' => $product])

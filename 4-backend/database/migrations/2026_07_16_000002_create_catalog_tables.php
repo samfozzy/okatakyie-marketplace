@@ -38,7 +38,7 @@ return new class extends Migration
             $table->decimal('weight_kg', 8, 2)->nullable();     // courier rating input
             $table->enum('status', ['draft', 'pending_review', 'active', 'suspended'])->default('draft');
             $table->boolean('is_featured')->default(false);     // homepage curation
-            $table->boolean('is_selected')->default(false);     // "Ɔkatakyie Selected" curation badge
+            $table->boolean('is_selected')->default(false);     // "Okatakyie Selected" curation badge
             $table->string('seo_title')->nullable();
             $table->string('seo_description')->nullable();
             $table->decimal('rating', 3, 2)->default(0);

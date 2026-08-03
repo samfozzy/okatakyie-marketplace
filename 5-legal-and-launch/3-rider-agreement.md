@@ -1,8 +1,8 @@
-# Ɔkatakyie.com — Rider Agreement (DRAFT)
+# Okatakyie.com — Rider Agreement (DRAFT)
 *Version 1.0 — for review by a Ghanaian lawyer before publication.*
 
 ## 1. Registration — free
-Riding for Ɔkatakyie Delivery costs nothing to join. You must provide: **a valid driver's licence for your vehicle class (required for every rider without exception)**, plus identity verification — **Ghana National ID Card for Ghanaian nationals, or a certified copy of your passport for foreign nationals (the driver's licence is still required in addition)** — along with vehicle registration, vehicle photos, and a MoMo number for payouts. You must be 18+ and legally permitted to operate your vehicle (motorbike, small pickup, or cargo truck).
+Riding for Okatakyie Delivery costs nothing to join. You must provide: **a valid driver's licence for your vehicle class (required for every rider without exception)**, plus identity verification — **Ghana National ID Card for Ghanaian nationals, or a certified copy of your passport for foreign nationals (the driver's licence is still required in addition)** — along with vehicle registration, vehicle photos, and a MoMo number for payouts. You must be 18+ and legally permitted to operate your vehicle (motorbike, small pickup, or cargo truck).
 
 ## 2. Independent contractor
 You are an independent contractor, not an employee. You choose when to go online and which jobs to accept. You are responsible for your vehicle, fuel, insurance, licences, road-worthiness, and taxes.

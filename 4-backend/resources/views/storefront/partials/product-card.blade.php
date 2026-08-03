@@ -4,7 +4,7 @@
       @if ($product->images->first())
         <img src="{{ asset('storage/'.$product->images->first()->path) }}" alt="{{ $product->name }}" loading="lazy">
       @endif
-      @if ($product->is_selected)<span class="tag tag-gold">Ɔkatakyie Selected</span>@endif
+      @if ($product->is_selected)<span class="tag tag-gold">Okatakyie Selected</span>@endif
     </div>
     <div class="cbody">
       <div class="vendor">{{ $product->vendorProfile->shop_name }}</div>

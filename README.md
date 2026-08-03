@@ -1,16 +1,16 @@
-# Ɔkatakyie — Escrow-Protected Ghanaian Luxury Marketplace
+# Okatakyie — Escrow-Protected Ghanaian Luxury Marketplace
 ### Complete Platform Package
 
 A multi-vendor marketplace with escrow payments, an integrated delivery network
 (own riders + international couriers), multi-currency & multi-language support,
-an AI agent (**Ɔhemaa**), social-media automation, and an AI-written journal.
+an AI agent (**Ohemaa**), social-media automation, and an AI-written journal.
 
 ## Repository structure
 | Folder | Contents |
 |---|---|
 | `1-blueprint/` | Technical specification |
-| `2-design-pages/` | Design prototypes — homepage, all dashboards, **19 vendor shops**, journal, social studio, Ɔhemaa console |
-| `3-brand-assets/` | Logos (lion crest + Ɔhemaa) |
+| `2-design-pages/` | Design prototypes — homepage, all dashboards, **19 vendor shops**, journal, social studio, Ohemaa console |
+| `3-brand-assets/` | Logos (lion crest + Ohemaa) |
 | `4-backend/` | Laravel 11 application — escrow, ledger, payouts, dispatch, agent, security, social layer |
 | `5-legal-and-launch/` | Agreements, policies, launch checklist, regulatory & pricing docs |
 | `6-launch-ops/` | Launch runbook, vendor recruitment kit, developer handover brief, operations manual |
@@ -45,4 +45,4 @@ php artisan test        # all money & security suites must pass
 - Prices across shops reflect the latest agreed ranges (Aug 2026).
 
 ---
-Built for Ɔkatakyie · Developer: StackVerdict (+233 249 165 757)
+Built for Okatakyie · Developer: StackVerdict (+233 249 165 757)

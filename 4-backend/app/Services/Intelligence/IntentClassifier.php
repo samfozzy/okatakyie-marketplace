@@ -5,7 +5,7 @@ namespace App\Services\Intelligence;
 use Illuminate\Support\Str;
 
 /**
- * Routes an incoming customer message to an intent so Ɔhemaa (or a human) handles
+ * Routes an incoming customer message to an intent so Ohemaa (or a human) handles
  * it correctly. Works from day one on rules; upgrades to a learned model once you
  * have REAL labelled messages — not synthetic ones.
  *

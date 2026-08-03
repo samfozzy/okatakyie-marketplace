@@ -1,4 +1,4 @@
-# Ɔkatakyie Backend — Phase 2 Foundation
+# Okatakyie Backend — Phase 2 Foundation
 
 Laravel 11 foundation implementing the blueprint: full database schema, four-role
 auth, Hubtel payments, the double-entry ledger, and the escrow engine with 3-day
@@ -104,7 +104,7 @@ Send-only: noreply@ = MAIL_FROM for password resets, digests, intro-rate alerts;
 orders@ = from-address for order/escrow lifecycle emails. Configure SPF/DKIM/DMARC
 before first send (checklist C1b). All addresses live in settings (email_* keys).
 
-## Ɔhemaa — the AI agent council
+## Ohemaa — the AI agent council
 One Claude brain (`OhemaaAgent`), seven duties, four personas (customer/vendor/
 rider/admin), tools wired to live data, and a constitution at
 `resources/agent/ohemaa-system.md`. Hard guardrails IN CODE, not just prompt:

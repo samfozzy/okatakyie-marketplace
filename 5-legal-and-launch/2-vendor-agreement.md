@@ -1,4 +1,4 @@
-# Ɔkatakyie.com — Vendor Agreement (DRAFT)
+# Okatakyie.com — Vendor Agreement (DRAFT)
 *Version 1.1 — for review by a Ghanaian lawyer before publication.*
 
 ## 1. Becoming a vendor
@@ -15,10 +15,10 @@
 The Platform exists to showcase Ghanaian products. Listings must be made in Ghana or authentically Ghanaian in origin/craft. Misrepresenting imported goods as Ghanaian-made is grounds for delisting and, on repeat, suspension without refund of the registration fee.
 
 ## 2A. Listing & Photography Standards
-2A.1 Ɔkatakyie is a premium marketplace; presentation is part of the product. Every listing image must meet the Platform Photography Standard: minimum 1200px on the longest side; sharp focus and even lighting; the product fills the frame against a clean, uncluttered background; no watermarks, phone screenshots, borrowed/stock images, or heavy filters.
+2A.1 Okatakyie is a premium marketplace; presentation is part of the product. Every listing image must meet the Platform Photography Standard: minimum 1200px on the longest side; sharp focus and even lighting; the product fills the frame against a clean, uncluttered background; no watermarks, phone screenshots, borrowed/stock images, or heavy filters.
 2A.2 Listings below the Standard may be rejected at review or unpublished until corrected. Repeat disregard for the Standard may lead to shop suspension under §8.
 2A.3 This is deliberate commercial positioning: consistent, gallery-quality imagery is what allows every vendor on the Platform — including you — to command premium prices from an international audience. Founding vendors may access the Platform's launch photography support programme.
-2A.4 By uploading images you confirm you own them or hold rights to use them, and you licence Ɔkatakyie to display them across the Platform and its marketing channels.
+2A.4 By uploading images you confirm you own them or hold rights to use them, and you licence Okatakyie to display them across the Platform and its marketing channels.
 
 ## 3. Commission & payment — the 80/20 split
 3.1 On every sale, you receive **80% of the product subtotal**; the Platform retains **20%** as commission. Commission is calculated on product prices only — never on delivery fees.
@@ -33,7 +33,7 @@ The Platform exists to showcase Ghanaian products. Listings must be made in Ghan
 Accurate listings and photos of the actual product; honest stock levels; packing orders promptly and requesting rider pickup within 24 hours of payment (48 for made-to-order, stated on the listing); honoring your published prices; responding to buyer chats within a reasonable time.
 
 ## 5. Keeping deals on-platform
-Completing or soliciting sales off-platform with buyers met through Ɔkatakyie (to avoid commission) is a material breach. Contact details are automatically hidden in chat until delivery for this reason. First violation: warning. Repeat: suspension.
+Completing or soliciting sales off-platform with buyers met through Okatakyie (to avoid commission) is a material breach. Contact details are automatically hidden in chat until delivery for this reason. First violation: warning. Repeat: suspension.
 
 ## 6. Prohibited conduct
 Counterfeits, prohibited items, fake reviews (self or competitor), price manipulation after purchase, shipping materially different items.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@yield('title', 'Ɔkatakyie') — Shop with Prestige</title>
+<title>@yield('title', 'Okatakyie') — Shop with Prestige</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
 {{-- Venus-luxury design system: tokens match the approved prototypes 1:1 --}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@ font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:15px 30px;b
 .flash{background:rgba(0,200,83,.12);border:1px solid rgba(0,200,83,.4);color:var(--green);border-radius:12px;padding:12px 18px;margin:18px 0;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-        /* Ɔhemaa royal wordmark — Cinzel serif + gold-plate relief (matches the logo) */
+        /* Ohemaa royal wordmark — Cinzel serif + gold-plate relief (matches the logo) */
         .ohemaa-mark{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.14em;
           background:linear-gradient(180deg,#FDF9CB 0%,#F9E9A2 18%,#E8BC55 42%,#D2A442 62%,#A47621 84%,#603C08 100%);
           -webkit-background-clip:text;background-clip:text;color:transparent;

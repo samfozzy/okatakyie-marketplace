@@ -1,4 +1,4 @@
-# ƆKATAKYIE.COM — Complete Technical Blueprint
+# OKATAKYIE.COM — Complete Technical Blueprint
 ### Luxury Ghanaian Multi‑Vendor E‑Commerce & Delivery Platform
 **Version 1.0 — July 2026**
 
@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-Ɔkatakyie.com is being rebuilt from the ground up as a premium, multi‑vendor marketplace dedicated exclusively to Ghanaian products, fused with an in‑house delivery network and international shipping options. The platform serves five actors: the platform owner (Admin), Vendors, Customers, Delivery riders, and international courier partners (DHL, FedEx, SF Express).
+Okatakyie.com is being rebuilt from the ground up as a premium, multi‑vendor marketplace dedicated exclusively to Ghanaian products, fused with an in‑house delivery network and international shipping options. The platform serves five actors: the platform owner (Admin), Vendors, Customers, Delivery riders, and international courier partners (DHL, FedEx, SF Express).
 
 **Business model at a glance**
 
@@ -435,4 +435,4 @@ Ad marketplace, courier APIs (DHL/FedEx live rates), and Claude‑powered shoppi
 6. Your approval of this blueprint — then we start **Phase 1**, beginning with the design system and the Venus‑luxury homepage prototype so you can see and feel the brand before deep backend work.
 
 ---
-*Prepared July 2026 · Ɔkatakyie.com Rebuild · Blueprint v1.0*
+*Prepared July 2026 · Okatakyie.com Rebuild · Blueprint v1.0*

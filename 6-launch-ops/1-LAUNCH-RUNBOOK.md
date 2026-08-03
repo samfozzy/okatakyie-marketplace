@@ -1,4 +1,4 @@
-# ƆKATAKYIE — LAUNCH DAY RUNBOOK
+# OKATAKYIE — LAUNCH DAY RUNBOOK
 ### From empty server to first live order, in order
 *Owner: ______  ·  Target launch date: ______  ·  Print this. Tick every box. Do not skip ahead.*
 

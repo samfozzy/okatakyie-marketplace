@@ -1,5 +1,5 @@
 # FOUNDING VENDOR SHOP — READY TO LIST
-## Ɔkatakyie · Home & Craft Division
+## Okatakyie · Home & Craft Division
 
 ---
 

@@ -1,5 +1,5 @@
 # FOUNDING VENDOR SHOP 4 — READY TO LIST
-## Ɔkatakyie · Art & Sculpture → Wood Carvings
+## Okatakyie · Art & Sculpture → Wood Carvings
 
 ---
 

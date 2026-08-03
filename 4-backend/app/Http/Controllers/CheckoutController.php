@@ -31,7 +31,7 @@ class CheckoutController extends Controller
         $checkout = $hubtel->createCheckout(
             clientReference: $order->uuid,
             amountPesewas:   $order->total_pesewas,
-            description:     "Ɔkatakyie order {$order->number}",
+            description:     "Okatakyie order {$order->number}",
         );
 
         $payment->update(['hubtel_checkout_id' => $checkout['checkoutId'], 'status' => 'pending']);

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
- * ƆHEMAA — one Claude brain, seven duties, hands wired to real platform data
+ * OHEMAA — one Claude brain, seven duties, hands wired to real platform data
  * through tools, bounded by a constitution (resources/agent/ohemaa-system.md).
  *
  * Design principles (deliberately stronger than dashboard-only agent demos):
@@ -187,7 +187,7 @@ class OhemaaAgent
 
     private function audit(string $role, int $userId, string $in, string $out): void
     {
-        Log::channel('daily')->info('[ƆHEMAA]', ['role' => $role, 'user' => $userId,
+        Log::channel('daily')->info('[OHEMAA]', ['role' => $role, 'user' => $userId,
             'in' => mb_substr($in, 0, 300), 'out' => mb_substr($out, 0, 300)]);
     }
 }

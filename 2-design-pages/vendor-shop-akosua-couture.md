@@ -1,5 +1,5 @@
 # FOUNDING VENDOR SHOP 2 — READY TO LIST
-## Ɔkatakyie · Fashion & Accessories → Bags & Handbags
+## Okatakyie · Fashion & Accessories → Bags & Handbags
 
 ---
 

@@ -1,4 +1,4 @@
-# Ɔkatakyie.com — Go-Live Checklist
+# Okatakyie.com — Go-Live Checklist
 
 ## A. Accounts & credentials (start now — these have waiting periods)
 - [ ] Hubtel merchant account approved; Client ID, Secret, Merchant Account number in `.env`; callback URL `https://okatakyie.com/webhooks/hubtel` registered in the Hubtel dashboard

@@ -1,4 +1,4 @@
-# Delivery Pricing Model — Ɔkatakyie.com
+# Delivery Pricing Model — Okatakyie.com
 *The single source of truth for every delivery fee on the platform. Wrong numbers here destroy trust faster than anything else; every equation below is implemented in `PricingService` / `CourierQuoteService` and guarded by the `DeliveryPricingModelTest` suite.*
 
 ## 0. Item sizes and vehicle eligibility

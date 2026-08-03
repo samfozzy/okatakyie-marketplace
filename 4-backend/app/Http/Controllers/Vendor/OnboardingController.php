@@ -67,7 +67,7 @@ class OnboardingController extends Controller
         $checkout = $hubtel->createCheckout(
             clientReference: $reference,
             amountPesewas:   $profile->registration_fee_pesewas,
-            description:     "Ɔkatakyie vendor registration — {$profile->shop_name}",
+            description:     "Okatakyie vendor registration — {$profile->shop_name}",
         );
 
         return redirect()->away($checkout['checkoutUrl']);

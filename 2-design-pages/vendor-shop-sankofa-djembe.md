@@ -1,7 +1,7 @@
 # Sankɔfa Djembe — Vendor Listing Sheet
 **Category:** Music & Instruments · **Founding vendor** (free reg, 90% payout)
 
-> Prices are Ɔkatakyie retail (fair Ghana base + prestige uplift, rounded to GH₵5). Vendor receives 90% during the founding period.
+> Prices are Okatakyie retail (fair Ghana base + prestige uplift, rounded to GH₵5). Vendor receives 90% during the founding period.
 
 | # | Product | Size | Delivery | Price (GH₵) | Source photo |
 |---|---|---|---|---|---|
