@@ -46,7 +46,12 @@ class DemandForecaster
             $confidence = 'trend';
         }
 
-        $onHand   = $p->stock_on_hand ?? 0;
+        // stock_on_hand exists as a column but is never written anywhere else in the
+        // app (checked directly - no controller or service sets it), so it would
+        // always read 0 and flag every product as needing reorder regardless of real
+        // inventory. The actual live stock field, updated on every purchase and by
+        // vendors directly, is Product::stock - use that instead.
+        $onHand   = $p->stock ?? 0;
         $leadDays = $p->reorder_lead_days ?? self::DEFAULT_LEAD_DAYS;
         $daysCover = $forecast > 0 ? floor($onHand / $forecast) : 999;
         $reorder  = $daysCover <= $leadDays;

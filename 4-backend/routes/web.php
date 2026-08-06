@@ -104,6 +104,14 @@ Route::middleware(['auth', 'role:admin', '2fa'])->prefix('admin')->name('admin.'
     Route::post('/vendors/{profile}/reject', [Admin\VendorApprovalController::class, 'reject'])->name('vendors.reject');
     Route::post('/disputes/{dispute}/release', [Admin\EscrowDeskController::class, 'resolveRelease'])->name('disputes.release');
     Route::post('/disputes/{dispute}/refund', [Admin\EscrowDeskController::class, 'resolveRefund'])->name('disputes.refund');
+
+    // ── Growth engine, intelligence layer, chat oversight - controllers existed, never routed ──
+    Route::get('/growth', [Admin\GrowthController::class, 'index'])->name('growth');
+    Route::post('/growth/{campaign}/approve', [Admin\GrowthController::class, 'approveCampaign'])->name('growth.approve');
+    Route::post('/growth/{campaign}/launch', [Admin\GrowthController::class, 'launchCampaign'])->name('growth.launch');
+    Route::get('/intelligence', [Admin\IntelligenceController::class, 'index'])->name('intelligence');
+    Route::get('/chats', [Admin\ChatOversightController::class, 'index'])->name('chats.index');
+    Route::get('/chats/{conversation}', [Admin\ChatOversightController::class, 'show'])->name('chats.show');
 });
 
 // ── Chat (customer + vendor + admin arbitration) ────────────────────────────
