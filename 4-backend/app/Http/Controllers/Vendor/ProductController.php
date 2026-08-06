@@ -14,7 +14,9 @@ class ProductController extends Controller
         $products = $request->user()->vendorProfile->products()
             ->with('images')->latest()->paginate(20);
 
-        return view('vendor.products.index', compact('products'));
+        $categories = \App\Models\Category::orderBy('name')->get();
+
+        return view('vendor.products.index', compact('products', 'categories'));
     }
 
     public function store(Request $request)
