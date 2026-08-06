@@ -14,6 +14,18 @@ use Illuminate\Support\Str;
  */
 class OnboardingController extends Controller
 {
+    public function start()
+    {
+        $foundingLimit = (int) config('marketplace.founding_vendor_limit');
+        $takenSlots = VendorProfile::whereIn('status', ['pending_kyc', 'approved'])->count();
+
+        return view('vendor.onboarding.start', [
+            'foundingLimit' => $foundingLimit,
+            'foundingRemaining' => max(0, $foundingLimit - $takenSlots),
+            'registrationFeeCedis' => config('marketplace.vendor_registration_fee_pesewas') / 100,
+        ]);
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -71,6 +83,19 @@ class OnboardingController extends Controller
         );
 
         return redirect()->away($checkout['checkoutUrl']);
+    }
+
+    /**
+     * Show the KYC upload form. Route::view() cannot pass the {profile} route
+     * parameter into a Blade view, so this needs a real controller method -
+     * the form otherwise has no way to know which profile it's for, or to
+     * build the correct submit URL.
+     */
+    public function kycForm(Request $request, VendorProfile $profile)
+    {
+        abort_unless($profile->user_id === $request->user()->id, 403);
+
+        return view('vendor.onboarding.kyc', ['profile' => $profile]);
     }
 
     /**

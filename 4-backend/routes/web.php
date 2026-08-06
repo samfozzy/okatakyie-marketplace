@@ -64,10 +64,10 @@ Route::middleware('auth')->prefix('account')->name('account.')->group(function (
 
 // ── Vendor onboarding (any authed user) + vendor panel (role-gated) ─────────
 Route::middleware('auth')->prefix('sell')->name('vendor.onboarding.')->group(function () {
-    Route::view('/', 'vendor.onboarding.start')->name('start');
+    Route::get('/', [Vendor\OnboardingController::class, 'start'])->name('start');
     Route::post('/', [Vendor\OnboardingController::class, 'store'])->name('store');
     Route::get('/{profile}/pay', [Vendor\OnboardingController::class, 'pay'])->name('pay');
-    Route::view('/{profile}/kyc', 'vendor.onboarding.kyc')->name('kyc.form');
+    Route::get('/{profile}/kyc', [Vendor\OnboardingController::class, 'kycForm'])->name('kyc.form');
     Route::post('/{profile}/kyc', [Vendor\OnboardingController::class, 'uploadKyc'])->name('kyc');
     Route::view('/pending', 'vendor.onboarding.pending')->name('pending');
 });
