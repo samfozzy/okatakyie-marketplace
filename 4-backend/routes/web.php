@@ -73,7 +73,7 @@ Route::middleware('auth')->prefix('sell')->name('vendor.onboarding.')->group(fun
 });
 
 Route::middleware(['auth', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
-    Route::view('/', 'vendor.dashboard')->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\Vendor\VendorDashboardController::class, 'index'])->name('dashboard');
     Route::get('/products', [Vendor\ProductController::class, 'index'])->name('products.index');
     Route::post('/products', [Vendor\ProductController::class, 'store'])->name('products.store');
     Route::patch('/products/{product}', [Vendor\ProductController::class, 'update'])->name('products.update');
