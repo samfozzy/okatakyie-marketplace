@@ -35,10 +35,20 @@ Route::middleware('auth')->prefix('ride')->name('rider.onboarding.')->group(func
     Route::view('/pending', 'rider.onboarding.pending')->name('pending');
 });
 
+// ── Cart (works for guests and logged-in customers) ───────────────────────────
+Route::prefix('cart')->name('cart.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\CartController::class, 'index'])->name('index');
+    Route::post('/add', [\App\Http\Controllers\CartController::class, 'add'])->name('add');
+    Route::patch('/{item}', [\App\Http\Controllers\CartController::class, 'update'])->name('update');
+    Route::delete('/{item}', [\App\Http\Controllers\CartController::class, 'remove'])->name('remove');
+});
+
 // ── Payments ─────────────────────────────────────────────────────────────────
 Route::middleware('auth')->group(function () {
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::post('/checkout/{uuid}/pay', [CheckoutController::class, 'pay'])->name('checkout.pay');
-    Route::view('/checkout/return', 'checkout.return')->name('checkout.return');
+    Route::get('/checkout/return', [CheckoutController::class, 'return'])->name('checkout.return');
 });
 Route::middleware('hubtel.verify')->post('/webhooks/hubtel', HubtelCallbackController::class)
     ->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class])
