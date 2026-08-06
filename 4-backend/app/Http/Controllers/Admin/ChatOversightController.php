@@ -20,8 +20,9 @@ class ChatOversightController extends Controller
         $conversations = Conversation::query()
             ->when($request->q, fn ($query, $q) => $query
                 ->whereHas('order', fn ($o) => $o->where('number', 'like', "%{$q}%"))
-                ->orWhereHas('participants', fn ($p) => $p->where('name', 'like', "%{$q}%")))
-            ->with(['order:id,number,status', 'participants:id,name,role'])
+                ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$q}%"))
+                ->orWhereHas('vendorProfile', fn ($v) => $v->where('shop_name', 'like', "%{$q}%")))
+            ->with(['order:id,number,status', 'customer:id,name', 'vendorProfile:id,shop_name'])
             ->withCount('messages')
             ->latest('updated_at')
             ->paginate(25);
@@ -35,7 +36,7 @@ class ChatOversightController extends Controller
             'admin_id' => $request->user()->id]); // oversight itself is audited
 
         return view('admin.chats.show', [
-            'conversation' => $conversation->load(['order.dispute', 'participants:id,name,role']),
+            'conversation' => $conversation->load(['order.dispute', 'customer:id,name', 'vendorProfile:id,shop_name']),
             'messages'     => $conversation->messages()->with('sender:id,name,role')->oldest()->get(),
         ]);
     }

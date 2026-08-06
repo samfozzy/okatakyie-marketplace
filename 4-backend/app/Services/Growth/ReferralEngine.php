@@ -57,7 +57,7 @@ class ReferralEngine
         if (! $ref) return;
 
         // Must be a genuine, escrow-released order over the floor.
-        if ($order->status !== 'completed') return;
+        if ($order->status !== 'released') return;
         if ($order->subtotal_pesewas < self::MIN_QUALIFYING_ORDER_PESEWAS) return;
 
         // Extra anti-abuse: referrer & referee must differ on device/payment fingerprint

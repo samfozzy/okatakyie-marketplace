@@ -12,5 +12,6 @@ class Conversation extends Model
     public function product() { return $this->belongsTo(Product::class); }
     public function order() { return $this->belongsTo(Order::class); }
     public function customer() { return $this->belongsTo(User::class, 'customer_id'); }
+    public function vendorProfile() { return $this->belongsTo(VendorProfile::class); }
 
 }

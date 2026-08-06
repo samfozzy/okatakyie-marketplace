@@ -77,9 +77,9 @@ class DemandForecaster
         return collect(DB::table('order_items')
             ->join('orders','orders.id','=','order_items.order_id')
             ->where('order_items.product_id',$productId)
-            ->where('orders.status','completed')
+            ->where('orders.status','released')
             ->where('orders.created_at','>=', now()->subDays(90))
-            ->select(DB::raw('DATE(orders.created_at) as d'), DB::raw('SUM(order_items.quantity) as q'))
+            ->select(DB::raw('DATE(orders.created_at) as d'), DB::raw('SUM(order_items.qty) as q'))
             ->groupBy('d')->pluck('q','d'));
     }
 

@@ -24,7 +24,7 @@ class IntelligenceController extends Controller
 
             // Data-readiness: how close each learned tier is to unlocking
             'readiness' => [
-                'completed_orders' => DB::table('orders')->where('status','completed')->count(),
+                'completed_orders' => DB::table('orders')->where('status','released')->count(),
                 'reco_cooccurrence_at' => 50,
                 'reco_collaborative_at' => 300,
                 'intent_training_rows' => DB::table('intent_logs')->count(),

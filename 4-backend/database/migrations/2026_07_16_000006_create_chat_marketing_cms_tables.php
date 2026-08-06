@@ -86,7 +86,15 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('ad_campaigns', function (Blueprint $table) {
+        // Renamed from 'ad_campaigns' to avoid a table-creation collision: the Growth
+        // engine's migration (2026_08_01_000002_add_growth_tables.php) also creates a
+        // table named 'ad_campaigns' with an entirely different schema (outbound Meta/
+        // Google ad campaigns, not on-site placements). That migration runs second and
+        // would fatal-error on 'table already exists'. Confirmed this on-site-placement
+        // concept (AdSlot/site_ad_placements) has zero references anywhere else in the
+        // app - no controller or service uses it - so renaming rather than deleting
+        // preserves it for future use without blocking migrations today.
+        Schema::create('site_ad_placements', function (Blueprint $table) {
             $table->id();
             $table->foreignId('ad_slot_id')->constrained();
             $table->string('advertiser');
@@ -110,7 +118,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('settings');
-        Schema::dropIfExists('ad_campaigns');
+        Schema::dropIfExists('site_ad_placements');
         Schema::dropIfExists('ad_slots');
         Schema::dropIfExists('hero_slides');
         Schema::dropIfExists('pages');

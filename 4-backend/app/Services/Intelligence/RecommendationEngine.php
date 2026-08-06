@@ -131,7 +131,7 @@ class RecommendationEngine
     /** Which tier can the current data actually support? */
     private function availableTier(): int
     {
-        $orders = Cache::remember('reco:order_count', now()->addHour(), fn () => Order::where('status','completed')->count());
+        $orders = Cache::remember('reco:order_count', now()->addHour(), fn () => Order::where('status','released')->count());
         if ($orders >= self::MIN_ORDERS_FOR_COLLAB)       return 2;
         if ($orders >= self::MIN_ORDERS_FOR_COOCCURRENCE) return 1;
         return 0;
