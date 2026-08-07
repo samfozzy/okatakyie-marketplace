@@ -56,7 +56,10 @@ Route::middleware('hubtel.verify')->post('/webhooks/hubtel', HubtelCallbackContr
 
 // ── Customer account ─────────────────────────────────────────────────────────
 Route::middleware('auth')->prefix('account')->name('account.')->group(function () {
-    Route::view('/', 'account.dashboard')->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\Account\AccountController::class, 'dashboard'])->name('dashboard');
+    Route::post('/addresses', [\App\Http\Controllers\Account\AccountController::class, 'storeAddress'])->name('addresses.store');
+    Route::delete('/addresses/{address}', [\App\Http\Controllers\Account\AccountController::class, 'destroyAddress'])->name('addresses.destroy');
+    Route::post('/addresses/{address}/default', [\App\Http\Controllers\Account\AccountController::class, 'setDefaultAddress'])->name('addresses.default');
     Route::get('/orders/{order}', [OrderTrackingController::class, 'show'])->name('orders.show');
     Route::post('/orders/{order}/confirm', [OrderTrackingController::class, 'confirmReceipt'])->name('orders.confirm');
     Route::post('/orders/{order}/dispute', [OrderTrackingController::class, 'openDispute'])->name('orders.dispute');
