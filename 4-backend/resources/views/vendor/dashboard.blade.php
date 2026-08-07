@@ -117,7 +117,7 @@
         <div class="act">
           <div class="vava" style="width:34px;height:34px;font-size:11px">{{ strtoupper(substr($conv->customer->name ?? '?', 0, 2)) }}</div>
           <div><b>{{ $conv->customer->name ?? __('Customer') }}</b><br>
-            <span style="color:var(--muted)">{{ Str::limit($conv->messages->first()->body ?? '', 60) }}</span>
+            <span style="color:var(--muted)">{{ \Illuminate\Support\Str::limit($conv->messages->first()->body ?? '', 60) }}</span>
           </div>
           <span class="t">{{ $conv->last_message_at?->diffForHumans(null, true) }}</span>
         </div>

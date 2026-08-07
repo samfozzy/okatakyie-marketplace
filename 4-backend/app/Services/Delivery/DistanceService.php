@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
  * Road-distance lookup between two GPS pins, used by CheckoutService to quote
  * each vendor's delivery fee (vendor pin -> customer pin).
  *
- * Primary: Google Distance Matrix API (config('services.google_maps_key')) -
+ * Primary: Google Distance Matrix API (config('services.google_maps.key')) -
  * actual road distance, matching how a rider will really travel.
  *
  * Fallback: Haversine straight-line distance x 1.3. The 1.3 factor is a

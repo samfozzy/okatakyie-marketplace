@@ -65,7 +65,17 @@ class HubtelCallbackController extends Controller
 
         $escrow->hold($order);
         $order->children()->update(['status' => 'paid', 'paid_at' => now()]);
-        // event(new OrderPaid($order)) -> Medaase popup email + vendor notifications
+
+        // Was previously just a comment here ("event(new OrderPaid($order)) ->
+        // Medaase popup email + vendor notifications") - the Mailable and its
+        // view were fully built (app/Mail/MedaaseOrderConfirmation.php,
+        // emails/medaase.blade.php) but nothing ever actually called them, so
+        // no customer who completed an order was ever emailed a confirmation.
+        // No Event/Listener class exists for this yet, so sending directly
+        // here matches how every other email in this app is sent (see the
+        // scheduled commands in app/Console/Commands/).
+        \Illuminate\Support\Facades\Mail::to($order->user)
+            ->queue(new \App\Mail\MedaaseOrderConfirmation($order));
 
         return response()->json(['ok' => true]);
     }
