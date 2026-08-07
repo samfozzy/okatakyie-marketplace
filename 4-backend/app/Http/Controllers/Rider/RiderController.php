@@ -148,4 +148,27 @@ class RiderController extends Controller
 
         return response()->json(['ok' => true, 'earned' => 'credited to wallet']);
     }
+
+    /**
+     * Riders earn into a wallet the same way vendors do, but had no way to get
+     * it out - PayoutService::requestWithdrawal() already fully supports the
+     * 'rider' owner type (resolves to their momo_number), it just was never
+     * wired to any route for this role.
+     */
+    public function withdraw(Request $request, \App\Services\Payments\PayoutService $payouts)
+    {
+        $request->validate(['amount_cedis' => 'required|numeric|min:20']);
+
+        try {
+            $payouts->requestWithdrawal(
+                'rider',
+                $request->user()->riderProfile->id,
+                (int) round($request->amount_cedis * 100),
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->withErrors(['amount_cedis' => $e->getMessage()]);
+        }
+
+        return back()->with('status', 'Withdrawal queued — arrives on your MoMo shortly.');
+    }
 }

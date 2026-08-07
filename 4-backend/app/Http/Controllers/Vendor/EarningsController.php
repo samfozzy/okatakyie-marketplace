@@ -49,11 +49,15 @@ class EarningsController extends Controller
     {
         $request->validate(['amount_cedis' => 'required|numeric|min:20']);
 
-        $payouts->requestWithdrawal(
-            'vendor',
-            $request->user()->vendorProfile->id,
-            (int) round($request->amount_cedis * 100),
-        );
+        try {
+            $payouts->requestWithdrawal(
+                'vendor',
+                $request->user()->vendorProfile->id,
+                (int) round($request->amount_cedis * 100),
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->withErrors(['amount_cedis' => $e->getMessage()]);
+        }
 
         return back()->with('status', 'Withdrawal queued — arrives on your MoMo shortly.');
     }

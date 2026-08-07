@@ -101,6 +101,7 @@ Route::middleware(['auth', 'role:rider'])->prefix('rider')->name('rider.')->grou
     Route::post('/jobs/{delivery}/accept', [RiderController::class, 'accept'])->name('jobs.accept');
     Route::post('/jobs/{delivery}/pickup', [RiderController::class, 'confirmPickup'])->name('jobs.pickup');
     Route::post('/jobs/{delivery}/complete', [RiderController::class, 'completeWithOtp'])->name('jobs.complete');
+    Route::post('/withdraw', [RiderController::class, 'withdraw'])->name('withdraw');
 });
 
 // ── Admin ────────────────────────────────────────────────────────────────────

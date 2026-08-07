@@ -169,6 +169,11 @@ background:repeating-linear-gradient(0deg,#0E1B3A 0 34px,#0B1730 34px 36px),repe
 </aside>
 <div class="main">
   @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
+  @if ($errors->any())
+    <div class="flash" style="background:rgba(233,30,140,.12);border-color:rgba(233,30,140,.4);color:var(--magenta)">
+      @foreach ($errors->all() as $error){{ $error }}<br>@endforeach
+    </div>
+  @endif
 
   <div class="topbar">
     <div>
@@ -245,6 +250,15 @@ background:repeating-linear-gradient(0deg,#0E1B3A 0 34px,#0B1730 34px 36px),repe
         @empty
           <p style="color:var(--muted);padding:10px 0">{{ __('No trips yet today.') }}</p>
         @endforelse
+      </div>
+      <div class="panelbox reveal">
+        <h2>{{ __('Wallet') }}</h2>
+        <form method="POST" action="{{ route('rider.withdraw') }}" style="display:flex;gap:8px">
+          @csrf
+          <input type="number" name="amount_cedis" min="20" step="0.01" placeholder="{{ __('GH₵ min 20') }}" required
+            style="flex:1;background:var(--void);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px 12px;color:var(--ivory)">
+          <button type="submit" class="btn btn-gold mini">{{ __('Withdraw Now') }}</button>
+        </form>
       </div>
       <div class="panelbox reveal">
         <h2>{{ __('How pay works') }}</h2>
