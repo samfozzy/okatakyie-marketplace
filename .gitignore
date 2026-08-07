@@ -3,7 +3,11 @@
 !.env.example
 *.key
 *.pem
-/4-backend/vendor/
+# vendor/ is intentionally tracked, not ignored - BonoHost has the PHAR
+# extension disabled, so Composer cannot run on the server at all. vendor/
+# is built locally (or in CI) and committed so BonoHost only ever needs to
+# receive already-built code via git pull / file upload, never run composer
+# itself. See 6-launch-ops/8-VENDOR-DEPENDENCIES-WORKFLOW.md.
 /4-backend/node_modules/
 /4-backend/bootstrap/cache/*
 !/4-backend/bootstrap/cache/.gitkeep

@@ -35,7 +35,7 @@ The rest can go in later without blocking launch.
 
 ---
 
-## 1. Upload and install dependencies
+## 1. Upload the code — vendor/ is already built, no Composer needed here
 
 This package is self-contained — it now includes `artisan`,
 `public/index.php`, `public/.htaccess`, and the full `storage/` and
@@ -43,27 +43,37 @@ This package is self-contained — it now includes `artisan`,
 `composer create-project` first or merge folders into a separate fresh
 install; that was an earlier packaging gap, now fixed.
 
+**Confirmed directly: BonoHost has the PHAR extension disabled, so
+Composer cannot run on the server at all** — not a version issue, a hard
+limitation regardless of PHP version. `vendor/` is built on a machine with
+real internet access and committed to the repo instead (see
+`8-VENDOR-DEPENDENCIES-WORKFLOW.md` for the full build-and-commit steps).
+That means this step is simpler than it would otherwise be:
+
 Via cPanel → Terminal (or SSH if BonoHost gives you shell access):
 
 ```bash
 cd ~
-# upload/clone this repo's 4-backend/ contents to ~/okatakyie
-cd okatakyie
-composer install --no-dev --optimize-autoloader
+git clone https://github.com/samfozzy/okatakyie-marketplace.git okatakyie
+cd okatakyie/4-backend
 ```
 
-`composer install` (not `composer create-project`) is what you want —
-it reads `composer.json` and pulls in Laravel itself plus every
-dependency into `vendor/`, which is intentionally not committed to the
-repo (it's large, and environment-specific to regenerate).
+That's it for this step — `vendor/` arrives already populated with the
+clone, since it's tracked in the repo. No `composer install` command runs
+on BonoHost at any point in this deployment.
 
-**Document root:** point the domain to `~/okatakyie/public`, not
-`~/okatakyie` itself. In cPanel → Domains, this is usually a document
+If `composer.json` ever changes after this initial deploy (a new package
+added), don't try to run Composer here to pick it up — rebuild `vendor/`
+on your own machine per `8-VENDOR-DEPENDENCIES-WORKFLOW.md`, push, then
+`git pull` here to bring the updated `vendor/` down.
+
+**Document root:** point the domain to `~/okatakyie/4-backend/public`, not
+`~/okatakyie/4-backend` itself. In cPanel → Domains, this is usually a document
 root field; if BonoHost doesn't let you set a custom document root
 outside `public_html`, move the *contents* of `public/` into
 `public_html/` and adjust the two path lines at the top of
-`public_html/index.php` to point at `../okatakyie/vendor/autoload.php`
-and `../okatakyie/bootstrap/app.php`.
+`public_html/index.php` to point at `../okatakyie/4-backend/vendor/autoload.php`
+and `../okatakyie/4-backend/bootstrap/app.php`.
 
 ---
 
@@ -82,7 +92,7 @@ your cPanel username, e.g. `bonouser_okatakyie` and `bonouser_dbuser`.
 ## 3. Environment file
 
 ```bash
-cd ~/okatakyie
+cd ~/okatakyie/4-backend
 cp .env.example .env
 php artisan key:generate
 ```
@@ -179,7 +189,7 @@ chmod -R 755 storage bootstrap/cache
 cPanel → Cron Jobs → Add New Cron Job, **every minute**:
 
 ```
-* * * * * cd /home/YOURCPANELUSER/okatakyie && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /home/YOURCPANELUSER/okatakyie/4-backend && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 Replace `YOURCPANELUSER` with your actual cPanel username (check the
