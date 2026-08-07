@@ -81,8 +81,12 @@
         <button type="submit" class="btn btn-gold" style="flex:1" @if($product->stock < 1) disabled @endif>{{ __('Add to Cart') }}</button>
       </div>
     </form>
-    {{-- NOTE: chat.show and a public vendor.show shop page still don't exist as routes --}}
-    <span class="btn btn-ghost" style="width:100%;margin-top:12px;display:block;text-align:center;opacity:.6" title="Coming soon">💬 {{ __('Chat with Vendor') }}</span>
+    <form method="POST" action="{{ route('chat.start') }}">
+      @csrf
+      <input type="hidden" name="vendor_profile_id" value="{{ $product->vendorProfile->id }}">
+      <input type="hidden" name="product_id" value="{{ $product->id }}">
+      <button type="submit" class="btn btn-ghost" style="width:100%;margin-top:12px">💬 {{ __('Chat with Vendor') }}</button>
+    </form>
 
     <div class="sharerow">{{ __('Share') }}:
       <a class="shbtn" target="_blank" rel="noopener" href="https://wa.me/?text={{ urlencode($product->name.' on Okatakyie: '.route('product.show', $product->slug)) }}">WhatsApp</a>
