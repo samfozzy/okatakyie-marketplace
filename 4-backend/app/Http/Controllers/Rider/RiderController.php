@@ -11,6 +11,40 @@ use Illuminate\Http\Request;
 
 class RiderController extends Controller
 {
+    public function dashboard(Request $request, PricingService $pricing)
+    {
+        $profile = $request->user()->riderProfile;
+
+        $activeDelivery = Delivery::where('rider_profile_id', $profile->id)
+            ->whereIn('status', ['assigned', 'in_transit'])
+            ->latest()->first();
+
+        $todayDeliveries = Delivery::where('rider_profile_id', $profile->id)
+            ->where('status', 'delivered')
+            ->whereDate('delivered_at', today())
+            ->latest('delivered_at')->get();
+
+        $weekTotal = Delivery::where('rider_profile_id', $profile->id)
+            ->where('status', 'delivered')
+            ->where('delivered_at', '>=', now()->startOfWeek())
+            ->get()->sum(fn ($d) => $pricing->riderCut($d->fee_pesewas));
+
+        $lastWeekTotal = Delivery::where('rider_profile_id', $profile->id)
+            ->where('status', 'delivered')
+            ->whereBetween('delivered_at', [now()->subWeek()->startOfWeek(), now()->subWeek()->endOfWeek()])
+            ->get()->sum(fn ($d) => $pricing->riderCut($d->fee_pesewas));
+
+        return view('rider.dashboard', [
+            'profile' => $profile,
+            'wallet' => $profile->wallet(),
+            'activeDelivery' => $activeDelivery,
+            'todayDeliveries' => $todayDeliveries,
+            'todayEarnings' => $todayDeliveries->sum(fn ($d) => $pricing->riderCut($d->fee_pesewas)),
+            'weekTotal' => $weekTotal,
+            'weekChangePct' => $lastWeekTotal > 0 ? round((($weekTotal - $lastWeekTotal) / $lastWeekTotal) * 100) : null,
+        ]);
+    }
+
     public function toggleOnline(Request $request)
     {
         $profile = $request->user()->riderProfile;

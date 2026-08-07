@@ -87,7 +87,7 @@ Route::middleware(['auth', 'role:vendor'])->prefix('vendor')->name('vendor.')->g
 
 // ── Rider (PWA JSON endpoints) ───────────────────────────────────────────────
 Route::middleware(['auth', 'role:rider'])->prefix('rider')->name('rider.')->group(function () {
-    Route::view('/', 'rider.dashboard')->name('dashboard');
+    Route::get('/', [RiderController::class, 'dashboard'])->name('dashboard');
     Route::post('/online', [RiderController::class, 'toggleOnline'])->name('online');
     Route::post('/location', [RiderController::class, 'updateLocation'])->name('location');
     Route::get('/jobs', [RiderController::class, 'jobFeed'])->name('jobs');
