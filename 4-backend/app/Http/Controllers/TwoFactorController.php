@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use PragmaRX\Google2FA\Google2FA;
@@ -22,7 +26,17 @@ class TwoFactorController extends Controller
 
         $request->user()->update(['two_factor_secret' => Crypt::encryptString($secret)]);
 
-        $qr = $g->getQRCodeUrl('Okatakyie', $request->user()->email, $secret);
+        $otpAuthUri = $g->getQRCodeUrl('Okatakyie', $request->user()->email, $secret);
+
+        // Render the QR code server-side, as a self-contained SVG data URI. The
+        // otpauth:// URI carries the raw 2FA secret - it must never be sent to a
+        // third-party QR-rendering API (a real leak of the very secret 2FA is
+        // meant to protect), and the original code passed that raw string
+        // straight into an <img src>, which a browser can't render as an image
+        // at all - broken for every admin, not just a security concern.
+        $renderer = new ImageRenderer(new RendererStyle(240), new SvgImageBackEnd());
+        $svg = (new Writer($renderer))->writeString($otpAuthUri);
+        $qr = 'data:image/svg+xml;base64,' . base64_encode($svg);
 
         return view('auth.2fa-setup', ['secret' => $secret, 'qrUrl' => $qr]);
     }
