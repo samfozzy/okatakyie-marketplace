@@ -10,7 +10,11 @@ use Illuminate\Support\Facades\Route;
 
 // ── Storefront (public, server-rendered for SEO) ─────────────────────────────
 Route::get('/', [\App\Http\Controllers\StorefrontController::class, 'home'])->name('home');
-Route::view('/delivery', 'courier.book')->name('courier.book');
+Route::middleware('auth')->group(function () {
+    Route::get('/delivery', [\App\Http\Controllers\CourierController::class, 'show'])->name('courier.book');
+    Route::post('/delivery/quote', [\App\Http\Controllers\CourierController::class, 'quote'])->name('courier.quote');
+    Route::post('/delivery', [\App\Http\Controllers\CourierController::class, 'store'])->name('courier.store');
+});
 Route::get('/category/{slug}', fn () => view('storefront.category'))->name('category.show');
 Route::get('/product/{slug}',  [\App\Http\Controllers\StorefrontController::class, 'product'])->name('product.show');
 Route::get('/page/{slug}',     fn () => view('storefront.page'))->name('page.show');
