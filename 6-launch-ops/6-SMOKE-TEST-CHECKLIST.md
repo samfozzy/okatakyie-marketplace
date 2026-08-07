@@ -1,7 +1,9 @@
 # First-Boot Smoke Test Checklist
 
-Run this after following `5-BONOHOST-GO-LIVE-RUNBOOK.md` (composer install,
-migrate, seed, storage:link) and before telling anyone the platform is live.
+Run this after getting the app booted somewhere — either locally via
+`7-LOCAL-DEV-SETUP.md` (faster, recommended first) or on BonoHost via
+`5-BONOHOST-GO-LIVE-RUNBOOK.md` — and before telling anyone the platform is
+live.
 
 **Why this exists:** every piece of this platform has been verified statically —
 every route traced against the real routes file, every controller's data
