@@ -88,6 +88,16 @@ class AuthController extends Controller
         return back()->with('status', 'If that email is registered, a reset link is on its way.');
     }
 
+    /**
+     * Show the reset form. Route::view() cannot pass the {token} route parameter
+     * into a Blade view, so the form would have no way to submit it back - the
+     * standard Laravel reset link also appends ?email=, passed through here too.
+     */
+    public function showResetForm(Request $request, string $token)
+    {
+        return view('auth.reset', ['token' => $token, 'email' => $request->query('email', '')]);
+    }
+
     public function resetPassword(Request $request)
     {
         $request->validate([

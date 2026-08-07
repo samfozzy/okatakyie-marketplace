@@ -23,7 +23,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [\App\Http\Controllers\AuthController::class, 'register'])->middleware('throttle:5,1');
     Route::view('/forgot-password', 'auth.forgot')->name('password.request');
     Route::post('/forgot-password', [\App\Http\Controllers\AuthController::class, 'sendResetLink'])->middleware('throttle:3,1')->name('password.email');
-    Route::view('/reset-password/{token}', 'auth.reset')->name('password.reset');
+    Route::get('/reset-password/{token}', [\App\Http\Controllers\AuthController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [\App\Http\Controllers\AuthController::class, 'resetPassword'])->name('password.update');
 });
 Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'logout'])->middleware('auth')->name('logout');
