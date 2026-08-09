@@ -351,6 +351,16 @@ document.getElementById('otpForm')?.addEventListener('submit', async function(e)
 startLocationUpdates();
 pollJobs();
 @endif
+
+/* Scroll-reveal trigger - see layouts/app.blade.php for the full
+   explanation. This page is standalone (no shared layout), so it needs its
+   own copy rather than inheriting the layout-level fix. */
+(function () {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>

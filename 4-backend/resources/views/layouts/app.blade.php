@@ -162,6 +162,22 @@ footer{background:#040A18;padding:40px 0 26px;margin-top:60px}
 </main>
 <div class="hairline"></div>
 @include('partials.footer')
+<script>
+/* Scroll-reveal trigger. The .reveal/.reveal.in CSS was extracted from every
+   prototype's <style> block throughout this project, but this companion
+   script - the part that actually makes .reveal content visible - lives in
+   each prototype's <script> block, which was never carried over. Without
+   this, every element marked .reveal stays at its CSS-defined opacity:0
+   forever. Confirmed as the root cause of a real production report: the
+   homepage's header rendered correctly but the entire main content area
+   was invisible. */
+document.addEventListener('DOMContentLoaded', function () {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+});
+</script>
 @stack('scripts')
 </body>
 </html>

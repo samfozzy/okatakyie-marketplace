@@ -161,6 +161,17 @@ table.dt{width:100%;border-collapse:collapse;font-size:13.5px}
   @yield('content')
 </div>
 </div>
+<script>
+/* Scroll-reveal trigger - see layouts/app.blade.php for the full explanation.
+   Same missing piece, same fix, needed here separately since this is a
+   different layout file. */
+document.addEventListener('DOMContentLoaded', function () {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+});
+</script>
 @stack('scripts')
 </body>
 </html>
